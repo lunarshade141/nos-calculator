@@ -28,6 +28,7 @@ import org.fossify.math.databinding.ViewConverterBinding
 import org.fossify.math.extensions.config
 import org.fossify.math.helpers.BOTTOM_UNIT
 import org.fossify.math.helpers.CONVERTER_VALUE
+import org.fossify.math.helpers.NosFontHelper
 import org.fossify.math.helpers.NumberFormatHelper
 import org.fossify.math.helpers.TOP_UNIT
 import org.fossify.math.helpers.converters.Converter
@@ -97,13 +98,13 @@ class ConverterView @JvmOverloads constructor(
     fun updateColors() {
         val textPrimary = context.getColor(R.color.nos_text_primary)
         val textMuted = context.getColor(R.color.nos_text_muted)
-        val dotFont = ResourcesCompat.getFont(context, R.font.dot_matrix)
-        val sansFont = ResourcesCompat.getFont(context, R.font.nos_sans)
+        val dotFont = NosFontHelper.getDotRoundedFont(context)
+        val sansFont = NosFontHelper.getSansFont(context)
 
         listOf(binding.topUnitText, binding.bottomUnitText).forEach {
             it.setTextColor(textPrimary)
             it.typeface = dotFont
-            it.fontVariationSettings = "'ROND' 100, 'wght' 500"
+            it.text = NosFontHelper.formatDisplay(context, it.text.toString())
         }
         listOf(binding.topUnitName, binding.bottomUnitName).forEach {
             it.setTextColor(textMuted)

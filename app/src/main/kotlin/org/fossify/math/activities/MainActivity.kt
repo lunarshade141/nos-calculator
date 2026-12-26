@@ -36,6 +36,7 @@ import org.fossify.math.helpers.DIVIDE
 import org.fossify.math.helpers.HistoryHelper
 import org.fossify.math.helpers.MINUS
 import org.fossify.math.helpers.MULTIPLY
+import org.fossify.math.helpers.NosFontHelper
 import org.fossify.math.helpers.PERCENT
 import org.fossify.math.helpers.PLUS
 import org.fossify.math.helpers.POWER
@@ -139,8 +140,8 @@ class MainActivity : SimpleActivity(), Calculator {
             window.statusBarColor = oledBg
             window.navigationBarColor = oledBg
 
-            val dotFont = ResourcesCompat.getFont(this@MainActivity, R.font.dot_matrix)
-            val sansFont = ResourcesCompat.getFont(this@MainActivity, R.font.nos_sans)
+            val dotFont = NosFontHelper.getDotRoundedFont(this@MainActivity)
+            val sansFont = NosFontHelper.getSansFont(this@MainActivity)
 
             formula?.apply {
                 setTextColor(textMuted)
@@ -150,7 +151,7 @@ class MainActivity : SimpleActivity(), Calculator {
                 setTextColor(textPrimary)
                 typeface = dotFont
                 fontFeatureSettings = ""
-                fontVariationSettings = "'ROND' 100, 'wght' 500"
+                text = NosFontHelper.formatDisplay(this@MainActivity, text.toString())
             }
 
             arrayOf(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btnDecimal).forEach {
@@ -327,7 +328,7 @@ class MainActivity : SimpleActivity(), Calculator {
     }
 
     override fun showNewResult(value: String, context: Context) {
-        binding.result?.text = value
+        binding.result?.text = NosFontHelper.formatDisplay(this, value)
     }
 
     override fun showNewFormula(value: String, context: Context) {
