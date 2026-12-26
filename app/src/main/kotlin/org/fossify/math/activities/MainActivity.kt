@@ -115,22 +115,41 @@ class MainActivity : SimpleActivity(), Calculator {
         vibrateOnButtonPress = config.vibrateOnButtonPress
 
         binding.apply {
-            arrayOf(
-                btnPercent, btnPower, btnRoot, btnClear, btnReset, btnDivide, btnMultiply, btnPlus,
-                btnMinus, btnEquals, btnDecimal
-            ).forEach {
-                it?.background = ResourcesCompat.getDrawable(
-                    resources, org.fossify.commons.R.drawable.pill_background, theme
-                )
-                it?.background?.alpha = MEDIUM_ALPHA_INT
+            // Apply Nothing OS 5 OLED monochrome palette (#000000 / #1A1A1A / #2B2B2E / #FFFFFF / #D71920)
+            val oledBg = getColor(R.color.nos_bg_oled)
+            val textPrimary = getColor(R.color.nos_text_primary)
+            val textMuted = getColor(R.color.nos_text_muted)
+            val clearText = getColor(R.color.nos_clear_text)
+
+            mainCoordinator.setBackgroundColor(oledBg)
+            mainAppbar?.setBackgroundColor(oledBg)
+            mainToolbar.setBackgroundColor(oledBg)
+            mainToolbar.setTitleTextColor(textPrimary)
+            mainNestedScrollview.setBackgroundColor(oledBg)
+            calculatorHolder?.setBackgroundColor(oledBg)
+            window.statusBarColor = oledBg
+            window.navigationBarColor = oledBg
+
+            formula?.setTextColor(textMuted)
+            result?.setTextColor(textPrimary)
+
+            arrayOf(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btnDecimal).forEach {
+                it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_num, theme)
+                it?.setTextColor(textPrimary)
             }
 
-            arrayOf(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9).forEach {
-                it?.background = ResourcesCompat.getDrawable(
-                    resources, org.fossify.commons.R.drawable.pill_background, theme
-                )
-                it?.background?.alpha = LOWER_ALPHA_INT
+            arrayOf(btnPercent, btnPower, btnRoot, btnDivide, btnMultiply, btnPlus, btnMinus).forEach {
+                it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_op, theme)
+                it?.setTextColor(textPrimary)
             }
+
+            arrayOf(btnClear, btnReset).forEach {
+                it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_clear, theme)
+                it?.setTextColor(clearText)
+            }
+
+            btnEquals?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_equals, theme)
+            btnEquals?.setTextColor(textPrimary)
         }
     }
 

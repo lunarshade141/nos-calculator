@@ -4,9 +4,13 @@
     android:id="@+id/calculator_holder"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/nos_bg_oled"
     android:hapticFeedbackEnabled="true"
     android:layoutDirection="ltr"
     android:orientation="vertical"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="10dp"
     tools:ignore="HardcodedText">
 
     <TextView
@@ -14,11 +18,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="2.1"
-        android:fontFamily="sans-serif-light"
+        android:fontFamily="@font/nos_sans"
         android:gravity="end|bottom"
         android:maxLines="1"
-        android:paddingLeft="@dimen/activity_margin"
-        android:paddingRight="@dimen/activity_margin"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:textColor="@color/nos_text_muted"
         android:textSize="@dimen/formula_text_size" />
 
     <TextView
@@ -26,13 +31,23 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="1.8"
-        android:fontFamily="sans-serif-light"
+        android:fontFamily="@font/dot_matrix"
         android:gravity="center_vertical|end"
+        android:letterSpacing="0.04"
         android:maxLines="1"
-        android:paddingLeft="@dimen/activity_margin"
-        android:paddingRight="@dimen/activity_margin"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:textColor="@color/nos_text_primary"
         android:textSize="@dimen/display_text_size"
         tools:text="0" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="@color/nos_stroke" />
 
     <LinearLayout
         android:layout_width="match_parent"
