@@ -115,25 +115,27 @@ class MainActivity : SimpleActivity(), Calculator {
         vibrateOnButtonPress = config.vibrateOnButtonPress
 
         binding.apply {
-            // Apply authentic Nothing OS 4/5 OLED monochrome palette
-            // (#000000 bg / #1B1B1B keys / #252527 ops / inverted #FFFFFF/#000000 equals / sparse #D71920 clear)
+            // Artistic minimal Nothing OS v3 palette:
+            // Pure #000000 canvas + subtle halftone corner dots + ringed #141416 pills + crimson #D71920 operator column
             val oledBg = getColor(R.color.nos_bg_oled)
+            val transparent = android.graphics.Color.TRANSPARENT
             val textPrimary = getColor(R.color.nos_text_primary)
             val textMuted = getColor(R.color.nos_text_muted)
             val clearText = getColor(R.color.nos_clear_text)
+            val resetText = getColor(R.color.nos_reset_text)
             val equalsText = getColor(R.color.nos_equals_text)
 
             mainCoordinator.setBackgroundColor(oledBg)
-            mainAppbar?.setBackgroundColor(oledBg)
-            mainToolbar.setBackgroundColor(oledBg)
-            mainToolbar.title = "CALCULATOR"
+            mainAppbar?.setBackgroundColor(transparent)
+            mainToolbar.setBackgroundColor(transparent)
+            mainToolbar.title = ""
             mainToolbar.setTitleTextColor(textPrimary)
             mainToolbar.overflowIcon?.setTint(textPrimary)
             for (i in 0 until mainToolbar.menu.size()) {
                 mainToolbar.menu.getItem(i).icon?.setTint(textPrimary)
             }
-            mainNestedScrollview.setBackgroundColor(oledBg)
-            calculatorHolder?.setBackgroundColor(oledBg)
+            mainNestedScrollview.setBackgroundColor(transparent)
+            calculatorHolder?.setBackgroundColor(transparent)
             window.statusBarColor = oledBg
             window.navigationBarColor = oledBg
 
@@ -148,7 +150,7 @@ class MainActivity : SimpleActivity(), Calculator {
                 setTextColor(textPrimary)
                 typeface = dotFont
                 fontFeatureSettings = ""
-                fontVariationSettings = "'ROND' 100, 'wght' 600"
+                fontVariationSettings = "'ROND' 100, 'wght' 500"
             }
 
             arrayOf(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btnDecimal).forEach {
@@ -157,17 +159,29 @@ class MainActivity : SimpleActivity(), Calculator {
                 it?.typeface = sansFont
             }
 
-            arrayOf(btnPercent, btnPower, btnRoot, btnDivide, btnMultiply, btnPlus, btnMinus).forEach {
+            arrayOf(btnPercent, btnPower, btnRoot).forEach {
+                it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_util, theme)
+                it?.setTextColor(textPrimary)
+                it?.typeface = sansFont
+            }
+
+            arrayOf(btnDivide, btnMultiply, btnPlus, btnMinus).forEach {
                 it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_op, theme)
                 it?.setTextColor(textPrimary)
                 it?.typeface = sansFont
             }
 
-            arrayOf(btnClear, btnReset).forEach {
-                it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_clear, theme)
-                it?.setTextColor(clearText)
-                it?.typeface = dotFont
-                it?.fontVariationSettings = "'ROND' 100, 'wght' 600"
+            btnClear?.apply {
+                background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_clear, theme)
+                setTextColor(clearText)
+                typeface = sansFont
+            }
+
+            btnReset?.apply {
+                background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_clear, theme)
+                setTextColor(resetText)
+                typeface = dotFont
+                fontVariationSettings = "'ROND' 100, 'wght' 600"
             }
 
             btnEquals?.apply {

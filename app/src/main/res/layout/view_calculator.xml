@@ -4,110 +4,110 @@
     android:id="@+id/calculator_holder"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nos_bg_oled"
+    android:background="@android:color/transparent"
     android:hapticFeedbackEnabled="true"
     android:layoutDirection="ltr"
     android:orientation="vertical"
-    android:paddingLeft="10dp"
-    android:paddingRight="10dp"
-    android:paddingBottom="10dp"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingBottom="16dp"
     tools:ignore="HardcodedText">
 
     <TextView
         android:id="@+id/formula"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2.1"
+        android:layout_height="0dp"
+        android:layout_weight="2.4"
         android:fontFamily="@font/nos_sans"
         android:gravity="end|bottom"
+        android:letterSpacing="0.03"
         android:maxLines="1"
-        android:paddingLeft="14dp"
-        android:paddingRight="14dp"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="4dp"
         android:textColor="@color/nos_text_muted"
         android:textSize="@dimen/formula_text_size" />
 
     <TextView
         android:id="@+id/result"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1.8"
         android:fontFamily="@font/dot_matrix"
         android:gravity="center_vertical|end"
-        android:letterSpacing="0.06"
+        android:letterSpacing="0.04"
         android:maxLines="1"
-        android:paddingLeft="14dp"
-        android:paddingRight="14dp"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="18dp"
         android:textColor="@color/nos_text_primary"
         android:textSize="@dimen/display_text_size"
-        tools:text="0" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
-        android:layout_marginBottom="8dp"
-        android:background="@color/nos_stroke" />
+        tools:text="43" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2"
+        android:layout_height="0dp"
+        android:layout_weight="1.65"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btn_percent"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_util"
             android:text="%" />
 
         <TextView
             android:id="@+id/btn_power"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_util"
             android:text="^" />
 
         <TextView
             android:id="@+id/btn_root"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_util"
             android:text="√" />
 
         <TextView
             android:id="@+id/btn_reset"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_clear"
             android:text="AC"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/btn_divide"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_op"
             android:text="÷" />
 
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2"
+        android:layout_height="0dp"
+        android:layout_weight="1.65"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btn_7"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="7" />
@@ -115,7 +115,7 @@
         <TextView
             android:id="@+id/btn_8"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="8" />
@@ -123,7 +123,7 @@
         <TextView
             android:id="@+id/btn_9"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="9" />
@@ -131,23 +131,24 @@
         <TextView
             android:id="@+id/btn_multiply"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_op"
             android:text="×" />
 
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2"
+        android:layout_height="0dp"
+        android:layout_weight="1.65"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btn_4"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="4" />
@@ -155,7 +156,7 @@
         <TextView
             android:id="@+id/btn_5"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="5" />
@@ -163,7 +164,7 @@
         <TextView
             android:id="@+id/btn_6"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="6" />
@@ -171,23 +172,24 @@
         <TextView
             android:id="@+id/btn_minus"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="-" />
+            android:background="@drawable/nos_key_op"
+            android:text="−" />
 
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2"
+        android:layout_height="0dp"
+        android:layout_weight="1.65"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btn_1"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="1" />
@@ -195,7 +197,7 @@
         <TextView
             android:id="@+id/btn_2"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="2" />
@@ -203,7 +205,7 @@
         <TextView
             android:id="@+id/btn_3"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="3" />
@@ -211,23 +213,24 @@
         <TextView
             android:id="@+id/btn_plus"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_op"
             android:text="+" />
 
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2"
+        android:layout_height="0dp"
+        android:layout_weight="1.65"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btn_0"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="0" />
@@ -235,7 +238,7 @@
         <TextView
             android:id="@+id/btn_decimal"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="." />
@@ -243,17 +246,19 @@
         <TextView
             android:id="@+id/btn_clear"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_clear"
             android:text="C" />
 
         <TextView
             android:id="@+id/btn_equals"
             style="@style/MyButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="@drawable/nos_key_equals"
             android:text="=" />
 
     </LinearLayout>

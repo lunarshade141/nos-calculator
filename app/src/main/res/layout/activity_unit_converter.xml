@@ -5,21 +5,32 @@
     android:id="@+id/unit_converter_coordinator"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/nos_bg_oled"
     android:orientation="vertical"
     tools:context="org.fossify.math.activities.UnitConverterActivity"
     tools:ignore="HardcodedText">
 
+    <ImageView
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="bottom|end"
+        android:importantForAccessibility="no"
+        android:src="@drawable/nos_halftone_bottom" />
+
     <org.fossify.commons.views.MyAppBarLayout
         android:id="@+id/unit_converter_appbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/unit_converter_toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/color_primary"
-            app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
+            android:background="@android:color/transparent"
+            app:titleTextAppearance="@style/NosToolbarTitle"
+            app:titleTextColor="@color/nos_text_primary" />
 
     </org.fossify.commons.views.MyAppBarLayout>
 
@@ -27,6 +38,7 @@
         android:id="@+id/nested_scrollview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@android:color/transparent"
         android:fillViewport="true"
         android:scrollbars="none"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">

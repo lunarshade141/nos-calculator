@@ -40,19 +40,12 @@ class UnitTypesAdapter(
                 binding.unitImage.setImageResource(item.imageResId)
                 binding.unitLabel.setText(item.nameResId)
 
-                val rippleBg = ResourcesCompat.getDrawable(
-                    resources, R.drawable.unit_type_background, context.theme
-                ) as RippleDrawable
-                val layerDrawable =
-                    rippleBg.findDrawableByLayerId(R.id.background_holder) as LayerDrawable
-                layerDrawable.findDrawableByLayerId(R.id.background_stroke)
-                    .applyColorFilter(context.getStrokeColor())
-                layerDrawable.findDrawableByLayerId(R.id.background_shape)
-                    .applyColorFilter(context.getProperBackgroundColor().darkenColor(2))
-                binding.unitBackground.background = rippleBg
-
-                binding.unitLabel.setTextColor(activity.getProperTextColor())
-                binding.unitImage.applyColorFilter(activity.getProperPrimaryColor())
+                binding.unitBackground.background = ResourcesCompat.getDrawable(
+                    resources, R.drawable.nos_converter_card, context.theme
+                )
+                binding.unitLabel.setTextColor(context.getColor(R.color.nos_text_primary))
+                binding.unitLabel.typeface = ResourcesCompat.getFont(context, R.font.nos_sans)
+                binding.unitImage.applyColorFilter(context.getColor(R.color.nos_text_primary))
 
                 setOnClickListener {
                     itemClick(id)

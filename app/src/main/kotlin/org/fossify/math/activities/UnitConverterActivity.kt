@@ -122,23 +122,34 @@ class UnitConverterActivity : SimpleActivity(), ConverterView.OnUnitChangedListe
 
         vibrateOnButtonPress = config.vibrateOnButtonPress
 
+        val oledBg = getColor(R.color.nos_bg_oled)
+        val transparent = android.graphics.Color.TRANSPARENT
+        val textPrimary = getColor(R.color.nos_text_primary)
+        val sansFont = ResourcesCompat.getFont(this, R.font.nos_sans)
+
+        binding.unitConverterCoordinator.setBackgroundColor(oledBg)
+        binding.unitConverterAppbar.setBackgroundColor(transparent)
+        binding.unitConverterToolbar.setBackgroundColor(transparent)
+        binding.unitConverterToolbar.setTitleTextColor(textPrimary)
+        binding.unitConverterToolbar.navigationIcon?.setTint(textPrimary)
+        binding.nestedScrollview.setBackgroundColor(transparent)
+        window.statusBarColor = oledBg
+        window.navigationBarColor = oledBg
+
         binding.viewUnitConverter.apply {
-            arrayOf(btnClear, btnDecimal).forEach {
-                it.background = ResourcesCompat.getDrawable(
-                    resources,
-                    org.fossify.commons.R.drawable.pill_background,
-                    theme
-                )
-                it.background?.alpha = MEDIUM_ALPHA_INT
-            }
+            converterHolder.setBackgroundColor(transparent)
+            btnClear.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_op, theme)
+            btnClear.setTextColor(textPrimary)
+            btnClear.typeface = sansFont
+
+            btnDecimal.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_util, theme)
+            btnDecimal.setTextColor(textPrimary)
+            btnDecimal.typeface = sansFont
 
             arrayOf(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9).forEach {
-                it.background = ResourcesCompat.getDrawable(
-                    resources,
-                    org.fossify.commons.R.drawable.pill_background,
-                    theme
-                )
-                it.background?.alpha = LOWER_ALPHA_INT
+                it.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_num, theme)
+                it.setTextColor(textPrimary)
+                it.typeface = sansFont
             }
 
             if (plusMinusLayout.isVisible) {
@@ -195,8 +206,8 @@ class UnitConverterActivity : SimpleActivity(), ConverterView.OnUnitChangedListe
 
     private fun updatePlusMinusButton() {
         with(binding.viewUnitConverter) {
-            btnPlusMinus.background = pillDrawable
-            btnPlusMinus.background?.alpha = MEDIUM_ALPHA_INT
+            btnPlusMinus.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_util, theme)
+            btnPlusMinus.setTextColor(getColor(R.color.nos_text_primary))
         }
     }
 }

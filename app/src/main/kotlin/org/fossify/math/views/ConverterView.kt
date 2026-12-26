@@ -95,47 +95,42 @@ class ConverterView @JvmOverloads constructor(
     }
 
     fun updateColors() {
-        listOf(
-            binding.topUnitText,
-            binding.bottomUnitText,
-            binding.topUnitName,
-            binding.bottomUnitName
-        ).forEach {
-            it.setTextColor(context.getProperTextColor())
+        val textPrimary = context.getColor(R.color.nos_text_primary)
+        val textMuted = context.getColor(R.color.nos_text_muted)
+        val dotFont = ResourcesCompat.getFont(context, R.font.dot_matrix)
+        val sansFont = ResourcesCompat.getFont(context, R.font.nos_sans)
+
+        listOf(binding.topUnitText, binding.bottomUnitText).forEach {
+            it.setTextColor(textPrimary)
+            it.typeface = dotFont
+            it.fontVariationSettings = "'ROND' 100, 'wght' 500"
         }
         listOf(binding.topUnitName, binding.bottomUnitName).forEach {
-            TextViewCompat.setCompoundDrawableTintList(
-                it,
-                ColorStateList.valueOf(context.getProperPrimaryColor())
-            )
+            it.setTextColor(textMuted)
+            it.typeface = sansFont
+            TextViewCompat.setCompoundDrawableTintList(it, ColorStateList.valueOf(textMuted))
         }
 
-        val rippleDrawable = ResourcesCompat.getDrawable(
-            resources, R.drawable.colored_ripple, context.theme
-        )?.constantState?.newDrawable()?.mutate() as RippleDrawable
-        val rippleColoredLayer =
-            rippleDrawable.findDrawableByLayerId(R.id.colored_background) as GradientDrawable
-        rippleColoredLayer.applyColorFilter(
-            context.getProperPrimaryColor().lightenColor().adjustAlpha(LOWER_ALPHA)
+        binding.topUnitHolder.background = ResourcesCompat.getDrawable(
+            resources, R.drawable.nos_converter_card, context.theme
         )
-        binding.topUnitHolder.background = rippleDrawable
-        binding.swapButton?.applyColorFilter(context.getProperPrimaryColor())
+        binding.bottomUnitHolder.background = ResourcesCompat.getDrawable(
+            resources, R.drawable.nos_converter_card, context.theme
+        )
+
+        binding.swapButton?.apply {
+            background = ResourcesCompat.getDrawable(
+                resources, R.drawable.nos_swap_circle, context.theme
+            )
+            applyColorFilter(textPrimary)
+        }
 
         listOf(binding.topUnitSymbol, binding.bottomUnitSymbol).forEach {
-            val drawable = ResourcesCompat.getDrawable(
-                resources, org.fossify.commons.R.drawable.pill_background, context.theme
-            )?.constantState?.newDrawable()?.mutate() as RippleDrawable
-            val bgLayerList = drawable.findDrawableByLayerId(
-                org.fossify.commons.R.id.button_pill_background_holder
-            ) as LayerDrawable
-            val bgLayer = bgLayerList.findDrawableByLayerId(
-                org.fossify.commons.R.id.button_pill_background_shape
-            ) as GradientDrawable
-            bgLayer.cornerRadius = context.resources.getDimension(
-                org.fossify.commons.R.dimen.rounded_corner_radius_big
+            it.background = ResourcesCompat.getDrawable(
+                resources, R.drawable.nos_chip_selected, context.theme
             )
-            it.background = drawable
-            it.background?.alpha = MEDIUM_ALPHA_INT
+            it.setTextColor(textPrimary)
+            it.typeface = sansFont
         }
     }
 

@@ -41,6 +41,17 @@ class UnitConverterPickerActivity : SimpleActivity() {
 
         setupTopAppBar(binding.unitConverterPickerAppbar, NavigationIcon.Arrow)
 
+        val oledBg = getColor(R.color.nos_bg_oled)
+        val transparent = android.graphics.Color.TRANSPARENT
+        val textPrimary = getColor(R.color.nos_text_primary)
+        binding.unitConverterPickerCoordinator.setBackgroundColor(oledBg)
+        binding.unitConverterPickerAppbar.setBackgroundColor(transparent)
+        binding.unitConverterPickerToolbar.setBackgroundColor(transparent)
+        binding.unitConverterPickerToolbar.setTitleTextColor(textPrimary)
+        binding.unitConverterPickerToolbar.navigationIcon?.setTint(textPrimary)
+        window.statusBarColor = oledBg
+        window.navigationBarColor = oledBg
+
         if (config.preventPhoneFromSleeping) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
