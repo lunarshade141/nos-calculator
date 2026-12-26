@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="nos_bg_oled">#000000</color>
-    <color name="nos_surface">#121212</color>
-    <color name="nos_stroke">#262626</color>
-    <color name="nos_key_num">#1A1A1A</color>
-    <color name="nos_key_op">#2B2B2E</color>
+    <color name="nos_surface">#1B1B1B</color>
+    <color name="nos_stroke">#2A2A2A</color>
+    <color name="nos_key_num">#1B1B1B</color>
+    <color name="nos_key_op">#252527</color>
     <color name="nos_key_op_stroke">#3A3A3D</color>
     <color name="nos_accent_red">#D71920</color>
-    <color name="nos_clear_bg">#241416</color>
-    <color name="nos_clear_text">#FF5A60</color>
+    <color name="nos_clear_bg">#1B1B1B</color>
+    <color name="nos_clear_text">#D71920</color>
+    <color name="nos_equals_bg">#FFFFFF</color>
+    <color name="nos_equals_text">#000000</color>
     <color name="nos_text_primary">#FFFFFF</color>
     <color name="nos_text_muted">#8E8E93</color>
-    <color name="nos_ripple">#33FFFFFF</color>
+    <color name="nos_ripple">#28FFFFFF</color>
+    <color name="nos_ripple_dark">#28000000</color>
 </resources>

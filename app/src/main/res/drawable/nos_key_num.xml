@@ -4,7 +4,7 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/nos_key_num" />
-            <corners android:radius="28dp" />
+            <corners android:radius="14dp" />
             <stroke
                 android:width="1dp"
                 android:color="@color/nos_stroke" />

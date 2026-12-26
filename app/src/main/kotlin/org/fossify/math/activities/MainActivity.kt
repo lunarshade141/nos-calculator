@@ -115,41 +115,66 @@ class MainActivity : SimpleActivity(), Calculator {
         vibrateOnButtonPress = config.vibrateOnButtonPress
 
         binding.apply {
-            // Apply Nothing OS 5 OLED monochrome palette (#000000 / #1A1A1A / #2B2B2E / #FFFFFF / #D71920)
+            // Apply authentic Nothing OS 4/5 OLED monochrome palette
+            // (#000000 bg / #1B1B1B keys / #252527 ops / inverted #FFFFFF/#000000 equals / sparse #D71920 clear)
             val oledBg = getColor(R.color.nos_bg_oled)
             val textPrimary = getColor(R.color.nos_text_primary)
             val textMuted = getColor(R.color.nos_text_muted)
             val clearText = getColor(R.color.nos_clear_text)
+            val equalsText = getColor(R.color.nos_equals_text)
 
             mainCoordinator.setBackgroundColor(oledBg)
             mainAppbar?.setBackgroundColor(oledBg)
             mainToolbar.setBackgroundColor(oledBg)
+            mainToolbar.title = "CALCULATOR"
             mainToolbar.setTitleTextColor(textPrimary)
+            mainToolbar.overflowIcon?.setTint(textPrimary)
+            for (i in 0 until mainToolbar.menu.size()) {
+                mainToolbar.menu.getItem(i).icon?.setTint(textPrimary)
+            }
             mainNestedScrollview.setBackgroundColor(oledBg)
             calculatorHolder?.setBackgroundColor(oledBg)
             window.statusBarColor = oledBg
             window.navigationBarColor = oledBg
 
-            formula?.setTextColor(textMuted)
-            result?.setTextColor(textPrimary)
+            val dotFont = ResourcesCompat.getFont(this@MainActivity, R.font.dot_matrix)
+            val sansFont = ResourcesCompat.getFont(this@MainActivity, R.font.nos_sans)
+
+            formula?.apply {
+                setTextColor(textMuted)
+                typeface = sansFont
+            }
+            result?.apply {
+                setTextColor(textPrimary)
+                typeface = dotFont
+                fontFeatureSettings = ""
+                fontVariationSettings = "'ROND' 100, 'wght' 600"
+            }
 
             arrayOf(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btnDecimal).forEach {
                 it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_num, theme)
                 it?.setTextColor(textPrimary)
+                it?.typeface = sansFont
             }
 
             arrayOf(btnPercent, btnPower, btnRoot, btnDivide, btnMultiply, btnPlus, btnMinus).forEach {
                 it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_op, theme)
                 it?.setTextColor(textPrimary)
+                it?.typeface = sansFont
             }
 
             arrayOf(btnClear, btnReset).forEach {
                 it?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_clear, theme)
                 it?.setTextColor(clearText)
+                it?.typeface = dotFont
+                it?.fontVariationSettings = "'ROND' 100, 'wght' 600"
             }
 
-            btnEquals?.background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_equals, theme)
-            btnEquals?.setTextColor(textPrimary)
+            btnEquals?.apply {
+                background = ResourcesCompat.getDrawable(resources, R.drawable.nos_key_equals, theme)
+                setTextColor(equalsText)
+                typeface = sansFont
+            }
         }
     }
 

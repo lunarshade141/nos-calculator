@@ -4,9 +4,11 @@
 
     <style name="NosToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:fontFamily">@font/dot_matrix</item>
+        <item name="android:fontVariationSettings">'ROND' 100, 'wght' 600</item>
         <item name="android:textColor">@color/nos_text_primary</item>
-        <item name="android:textSize">20sp</item>
-        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
     </style>
 
     <style name="MyButton">
@@ -14,10 +16,11 @@
         <item name="android:textSize">@dimen/button_text_size</item>
         <item name="android:textColor">@color/nos_text_primary</item>
         <item name="android:fontFamily">@font/nos_sans</item>
+        <item name="android:fontVariationSettings">'wght' 400</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:padding">0dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:layout_margin">6dp</item>
+        <item name="android:layout_margin">5dp</item>
     </style>
 
 </resources>
